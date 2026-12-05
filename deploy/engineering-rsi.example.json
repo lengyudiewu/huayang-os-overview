@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "policy_id": "framework-maintenance-v1",
+  "authorizing_event_id": "evt-0231893a29ba43285200bcd5e9f16966",
+  "max_per_run": 1,
+  "templates": {
+    "native-record-search-description": {
+      "signal": {
+        "kind": "literal_drift",
+        "path": "src/huayang_os/native_records.py",
+        "contains": "Search remains MCP-only"
+      }
+    }
+  }
+}

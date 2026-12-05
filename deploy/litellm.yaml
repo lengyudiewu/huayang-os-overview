@@ -1,0 +1,19 @@
+# Model names, provider URLs and reusable-credential associations live in
+# LiteLLM's own database and are edited with its native UI/API.
+model_list: []
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL
+  store_model_in_db: true
+  background_health_checks: false
+  store_prompts_in_spend_logs: false
+  allow_client_side_credentials: false
+litellm_settings:
+  callbacks: [huayang_os.litellm_secrets.credential_resolver]
+  set_verbose: false
+  json_logs: true
+  turn_off_message_logging: true
+  request_timeout: 30
+  num_retries: 0
+router_settings:
+  num_retries: 0

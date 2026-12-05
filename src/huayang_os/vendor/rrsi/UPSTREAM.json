@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/google-research/rrsi",
+  "commit": "be50316e1db05914068a973f322770ef08ed7ba1",
+  "transport": "shallow filtered Git clone; raw HTTPS timed out; exact git show bytes",
+  "license": "Apache-2.0",
+  "notice": "no root NOTICE in pinned Git tree",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "modified": false
+    },
+    {
+      "path": "rrsi/selection.py",
+      "url": "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/selection.py",
+      "bytes": 5229,
+      "sha256": "5142043947117e3a28167fdbdddf824293e7a79bdb5f7e90a4ebc908bed7d663",
+      "git_blob": "a7d71da94b97b148a5d80d3878e5a89818bc06f9",
+      "modified": false
+    },
+    {
+      "path": "rrsi/schedule.py",
+      "url": "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/schedule.py",
+      "bytes": 2153,
+      "sha256": "fc2b5e5367b34a776c5088ed822ffcfd80f20bfe08e4864d027bea1599a4762f",
+      "git_blob": "7ec56c1cc63246d4881d0d2cfbf80dee4af88570",
+      "modified": false
+    },
+    {
+      "path": "rrsi/components.py",
+      "url": "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/components.py",
+      "bytes": 4728,
+      "sha256": "4b76dcfadb8bbf50e4244c25cb9354c6891db2a2e08ae782f1ef63babb7e066a",
+      "git_blob": "6ac87f0e8f06def0db0a21a86ccb6a1f19503ec1",
+      "modified": false
+    },
+    {
+      "path": "rrsi/evaluate.py",
+      "url": "https://github.com/google-research/rrsi/blob/be50316e1db05914068a973f322770ef08ed7ba1/rrsi/evaluate.py",
+      "bytes": 5368,
+      "sha256": "e361eb0de5c56a70493757bf1036290b230ab7cacfe88f3ac86b5a36cbfead2f",
+      "git_blob": "78cac3848c44d9c0827d60b91211964f6576f348",
+      "modified": false
+    }
+  ]
+}

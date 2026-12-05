@@ -1,0 +1,174 @@
+services:
+  frontend:
+    # The shell must start even when the native knowledge backend is offline.
+    depends_on: !override {}
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        envsubst '$$HUAYANG_FRONTEND_URL' < /etc/nginx/huayang-litellm.conf.template > /etc/nginx/conf.d/huayang-litellm.conf
+        exec /docker-entrypoint.sh
+    command: []
+    environment:
+      HUAYANG_FRONTEND_URL: "${HUAYANG_FRONTEND_URL:?Use tools/core.ps1}"
+    volumes:
+      - "${HUAYANG_WORK_ROOT}/config/workbench-frontend.conf.template:/etc/nginx/templates/default.conf.template:ro"
+      - ./workbench.nginx.conf:/etc/nginx/workbench.conf:ro
+      - ./litellm.nginx.conf:/etc/nginx/huayang-litellm.conf.template:ro
+      - ./native-maintenance.nginx.conf:/etc/nginx/conf.d/huayang-native-maintenance.conf:ro
+      - "${HUAYANG_WORK_ROOT}/reliability/maintenance-admission:/etc/huayang/maintenance:ro"
+    ports: !override
+      - "${HUAYANG_BIND_HOST:?Use tools/core.ps1}:${HUAYANG_FRONTEND_PORT:?Use tools/core.ps1}:80"
+      - "${HUAYANG_BIND_HOST:?Use tools/core.ps1}:${HUAYANG_GATEWAY_PORT:?Use tools/core.ps1}:4000"
+      - "${HUAYANG_BIND_HOST:?Use tools/core.ps1}:${HUAYANG_API_PORT:?Use tools/core.ps1}:8081"
+      - "${HUAYANG_BIND_HOST:?Use tools/core.ps1}:${HUAYANG_WORKBENCH_PORT:?Use tools/core.ps1}:8082"
+    networks:
+      - WeKnora-network
+      - Models
+
+  app:
+    ports: !reset []
+    environment:
+      SSRF_WHITELIST: litellm
+    networks:
+      - WeKnora-network
+      - Models
+
+  postgres:
+    networks:
+      - WeKnora-network
+      - Models
+
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.100.3@sha256:9eafab4cd77442127e40144f89ab926685aa3db789e12a545a4579ae32157f88
+    container_name: huayang-os-litellm
+    restart: unless-stopped
+    # Keep provider DNS independent of the host's intermittent resolver failures.
+    dns: [223.5.5.5]
+    command: ["--config", "/etc/huayang/litellm.yaml", "--port", "4000", "--num_workers", "1"]
+    env_file:
+      - "${HUAYANG_WORK_ROOT}/config/gateway.env"
+    environment:
+      STORE_MODEL_IN_DB: "True"
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      # Pinned OpenAI embeddings replace max_retries=0 with this default.
+      # Apply the existing zero-retry gateway intent to SDK defaults too.
+      DEFAULT_MAX_RETRIES: "0"
+      DISABLE_SCHEMA_UPDATE: "false"
+      LITELLM_LOG: ERROR
+      NO_DOCS: "True"
+      DO_NOT_TRACK: "1"
+      PYTHONPATH: /opt/huayang/src
+      PYTHONDONTWRITEBYTECODE: "1"
+      HUAYANG_CREDENTIAL_URL: http://workbench:8080/internal/credentials
+      HUAYANG_EMBEDDING_STATE: /data/reliability/embedding.sqlite3
+    volumes:
+      - ./litellm.yaml:/etc/huayang/litellm.yaml:ro
+      - ../src:/opt/huayang/src:ro
+      - "${HUAYANG_WORK_ROOT}/reliability:/data/reliability"
+    networks:
+      - Models
+      - ModelEgress
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness',timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 12
+      start_period: 120s
+    logging:
+      options:
+        max-size: 5m
+        max-file: "2"
+
+  workbench:
+    # Reuse the installed Python/cryptography runtime; the parser is not started.
+    image: wechatopenai/weknora-docreader:v0.8.2@sha256:3c36e7e738ba515315523876d8041f9bb02809145a4e3b331e2550e4bff98b7a
+    container_name: huayang-os-workbench
+    entrypoint: ["/app/.venv/bin/python", "-m", "huayang_os.server"]
+    command: []
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp:size=16m]
+    env_file:
+      - "${HUAYANG_WORK_ROOT}/config/workbench.env"
+    environment:
+      PYTHONPATH: /opt/huayang/src
+      PYTHONDONTWRITEBYTECODE: "1"
+      HUAYANG_VAULT_DIR: /data/credentials
+      HUAYANG_VAULT_KEY: /run/secrets/credentials.key
+      HUAYANG_STATIC_ROOT: /opt/huayang/src/huayang_os/web
+      HUAYANG_OVERVIEW_PATH: /data/status/overview.json
+      HUAYANG_KNOWLEDGE_CONFIG: /data/knowledge.json
+      HUAYANG_FLOW_STATE: /data/knowledge-flow
+      HUAYANG_GLOBAL_AGENTS_PATH: /data/global-AGENTS.md
+      HUAYANG_KNOWLEDGE_BACKGROUND: "1"
+      # Unique container_name below prevents concurrent reuse of this namespace.
+      # The stable scope permits recovery after replacement of this container.
+      HUAYANG_KNOWLEDGE_LOCK_SCOPE: huayang-os-workbench
+      HUAYANG_PUBLIC_ORIGINS: "${HUAYANG_PUBLIC_ORIGINS:?Use tools/core.ps1}"
+      HUAYANG_FRONTEND_URL: "${HUAYANG_FRONTEND_URL:?Use tools/core.ps1}"
+      HUAYANG_GATEWAY_URL: "${HUAYANG_GATEWAY_URL:?Use tools/core.ps1}"
+      HUAYANG_MODELS_CREDENTIAL_ID: litellm-admin
+      HUAYANG_WORKBENCH_BINDING: /data/workbench-owner.json
+      HUAYANG_PRICE_BOOK: /data/pricing/prices.json
+      WEKNORA_AUTH_URL: http://app:8080/api/v1/auth/me
+      LITELLM_URL: http://litellm:4000
+    volumes:
+      - ../src:/opt/huayang/src:ro
+      - ../docs:/opt/huayang/docs:ro
+      - ../tests:/opt/huayang/tests:ro
+      - ../README.md:/opt/huayang/README.md:ro
+      - "${HUAYANG_LOCAL_SKILLS_ROOT:?Use tools/core.ps1}:/data/local-skills:ro"
+      - type: bind
+        source: "${HUAYANG_GLOBAL_AGENTS_PATH:?Use tools/core.ps1}"
+        target: /data/global-AGENTS.md
+        read_only: true
+        bind:
+          create_host_path: false
+      - "${HUAYANG_WORK_ROOT}/credentials:/data/credentials"
+      - "${HUAYANG_WORK_ROOT}/config/credentials.key:/run/secrets/credentials.key:ro"
+      - "${HUAYANG_WORK_ROOT}/status:/data/status:ro"
+      - "${HUAYANG_WORK_ROOT}/config/knowledge.json:/data/knowledge.json:ro"
+      - "${HUAYANG_WORK_ROOT}/config/workbench-owner.json:/data/workbench-owner.json:ro"
+      - "${HUAYANG_WORK_ROOT}/knowledge-flow:/data/knowledge-flow"
+      - "${HUAYANG_WORK_ROOT}/cli-worker:/data/cli-worker"
+      # Directory binding preserves atomic configuration replacement and locks.
+      - "${HUAYANG_WORK_ROOT}/model-settings:/data/model-settings"
+      - "${HUAYANG_WORK_ROOT}/config/engineering-rsi.json:/data/config/engineering-rsi.json:ro"
+      - "${HUAYANG_WORK_ROOT}/config/knowledge-organization.json:/data/config/knowledge-organization.json:ro"
+      - "${HUAYANG_WORK_ROOT}/config/knowledge-health.json:/data/config/knowledge-health.json:ro"
+      - "${HUAYANG_WORK_ROOT}/config/knowledge-disposition.json:/data/config/knowledge-disposition.json:ro"
+      - "${HUAYANG_WORK_ROOT}/manual-disposal:/data/manual-disposal"
+      - "${HUAYANG_WORK_ROOT}/config/skills.json:/data/config/skills.json:ro"
+      - "${HUAYANG_WORK_ROOT}/config/personal-memory.json:/data/config/personal-memory.json:ro"
+      - "${HUAYANG_WORK_ROOT}/skill-sync:/data/skill-sync"
+      - "${HUAYANG_WORK_ROOT}/pricing:/data/pricing"
+    ports: !reset []
+    networks:
+      - WeKnora-network
+      - Models
+      - KnowledgeEgress
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 3
+    logging:
+      options:
+        max-size: 2m
+        max-file: "2"
+
+networks:
+  Models:
+    name: huayang-os-models
+    internal: true
+  ModelEgress:
+    name: huayang-os-model-egress
+  KnowledgeEgress:
+    name: huayang-os-knowledge-egress

@@ -1,0 +1,72 @@
+# Reuse the pinned upstream service definitions; keep our instance settings here.
+name: huayang-os
+
+services:
+  frontend:
+    extends:
+      file: ../upstream/weknora/docker-compose.yml
+      service: frontend
+    image: wechatopenai/weknora-ui:v0.8.2@sha256:83cfd9272e1219b5b5729f89d9c3f8d15a16e1b8cc17cacf638153cc0417290f
+    build: !reset null
+    container_name: huayang-os-frontend
+    ports: !override
+      - "${HUAYANG_BIND_HOST:?Use tools/core.ps1}:${HUAYANG_FRONTEND_PORT:?Use tools/core.ps1}:80"
+
+  app:
+    extends:
+      file: ../upstream/weknora/docker-compose.yml
+      service: app
+    image: wechatopenai/weknora-app:v0.8.2@sha256:bc8a534799fcb54045100daf4bc5db86270b38ae45c5f761c410c50b4dcd6cdc
+    build: !reset null
+    container_name: huayang-os-app
+    ports: !override
+      - "${HUAYANG_BIND_HOST:?Use tools/core.ps1}:${HUAYANG_API_PORT:?Use tools/core.ps1}:8080"
+    env_file: !override
+      - "${HUAYANG_ENV_FILE:?Use tools/core.ps1}"
+    volumes: !override
+      - type: bind
+        source: "${HUAYANG_WORK_ROOT:?Use tools/core.ps1}/weknora/files"
+        target: /data/files
+      - docreader-tmp:/tmp/docreader:ro
+      - ../upstream/weknora/config/config.yaml:/app/config/config.yaml:ro
+    environment:
+      WEKNORA_SANDBOX_DOCKER_ENABLED: "false"
+      NEO4J_ENABLE: "false"
+
+  docreader:
+    extends:
+      file: ../upstream/weknora/docker-compose.yml
+      service: docreader
+    image: wechatopenai/weknora-docreader:v0.8.2@sha256:3c36e7e738ba515315523876d8041f9bb02809145a4e3b331e2550e4bff98b7a
+    build: !reset null
+    container_name: huayang-os-docreader
+
+  postgres:
+    extends:
+      file: ../upstream/weknora/docker-compose.yml
+      service: postgres
+    image: paradedb/paradedb:v0.22.6-pg17@sha256:58bf87d2a6f1e72f56590b0f0ae1467e82c3f99ca203dde646672c8ac13148b2
+    container_name: huayang-os-postgres
+
+  redis:
+    extends:
+      file: ../upstream/weknora/docker-compose.yml
+      service: redis
+    image: redis:7.0-alpine@sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2
+    container_name: huayang-os-redis
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
+networks:
+  WeKnora-network:
+    name: huayang-os-core
+    driver: bridge
+
+volumes:
+  postgres-data:
+    name: huayang-os-postgres-data
+  redis-data:
+    name: huayang-os-redis-data
+  docreader-tmp:
+    name: huayang-os-docreader-tmp

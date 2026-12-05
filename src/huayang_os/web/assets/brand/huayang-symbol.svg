@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">花漾科技 · 折瓣绽放</title>
+  <desc id="desc">五片不等大的蓝紫与银白折瓣环绕开放中心，曲线向上舒展。吉林花漾科技有限公司标志。</desc>
+  <defs>
+    <linearGradient id="upper" x1="580" y1="110" x2="402" y2="425" gradientUnits="userSpaceOnUse"><stop stop-color="#2f3bab"/><stop offset=".58" stop-color="#5362ee"/><stop offset="1" stop-color="#394bc7"/></linearGradient>
+    <linearGradient id="left" x1="255" y1="312" x2="402" y2="516" gradientUnits="userSpaceOnUse"><stop stop-color="#9cb7ff"/><stop offset="1" stop-color="#667fed"/></linearGradient>
+    <linearGradient id="rear" x1="797" y1="280" x2="693" y2="551" gradientUnits="userSpaceOnUse"><stop stop-color="#cdb1ff"/><stop offset="1" stop-color="#ab9af3"/></linearGradient>
+    <linearGradient id="front" x1="608" y1="260" x2="621" y2="582" gradientUnits="userSpaceOnUse"><stop stop-color="#b4a4fa"/><stop offset=".51" stop-color="#7271e6"/><stop offset="1" stop-color="#2f42ac"/></linearGradient>
+    <linearGradient id="lower" x1="358" y1="498" x2="635" y2="631" gradientUnits="userSpaceOnUse"><stop stop-color="#a9afc4"/><stop offset=".58" stop-color="#dbe0ef"/><stop offset="1" stop-color="#a1aac8"/></linearGradient>
+    <mask id="fold-separation" maskUnits="userSpaceOnUse" x="180" y="65" width="675" height="630"><path fill="white" d="M180 65H855V695H180Z"/><path d="M605 260C688 333 744 406 722 479C703 545 675 564 629 576" fill="none" stroke="black" stroke-width="9"/></mask>
+  </defs>
+  <g id="huayang-symbol" transform="translate(-37.75 -6.1) scale(.23)">
+    <path fill="url(#rear)" mask="url(#fold-separation)" d="M808 280C757 271 699 308 678 343C744 440 727 512 675 560C748 512 789 419 797 340C800 313 805 293 808 283Q809 280 808 280Z"/>
+    <path fill="url(#left)" d="M215 316C285 302 352 349 384 405C405 439 423 460 453 482C399 454 350 459 330 486C313 507 318 535 336 559C279 520 253 452 239 398C228 355 226 333 215 318Q214 317 215 316Z"/>
+    <path fill="url(#upper)" d="M582 103C487 136 412 220 391 315C379 380 396 435 462 480C444 444 455 414 476 386C501 354 533 337 568 317C594 301 599 287 596 264C593 227 579 197 575 170C570 143 578 116 583 105Q584 102 582 103Z"/>
+    <path fill="url(#front)" d="M605 260C688 333 744 406 722 479C703 545 675 564 629 576C589 588 558 574 529 551C609 527 651 455 636 382C632 337 622 296 605 260Z"/>
+    <path fill="url(#lower)" d="M335 499C369 468 414 487 466 525C521 583 573 617 657 596C607 648 520 657 443 627C380 603 344 555 335 499Z"/>
+  </g>
+</svg>

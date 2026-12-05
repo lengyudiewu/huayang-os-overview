@@ -1,0 +1,9 @@
+{
+  "mcp_endpoint_id": "<原生 MCP 端点 UUID>",
+  "mcp_credential_id": "<凭证中心的其他 API 凭证 ID>",
+  "api_credential_id": "<原文读取 API 凭证 ID>",
+  "knowledge_base_ids": [
+    "<明确授权的知识库 UUID>"
+  ],
+  "write_enabled": false
+}

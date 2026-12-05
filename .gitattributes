@@ -1,0 +1,7 @@
+* text=auto eol=lf
+docs/重建设计方案/** -text
+docs/evidence/final-acceptance-20261004/** -text whitespace=cr-at-eol,-blank-at-eof
+.agents/skills/huayang-improve/assets/evaluation-contract/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/evidence/rsi-integration-20261005/** -text whitespace=cr-at-eol,-blank-at-eof
+docs/evidence/rsi-integration-20261005/controller/*.log -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+docs/evidence/rsi-release-20261005/** -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

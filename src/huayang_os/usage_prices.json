@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-10",
+  "source": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go",
+  "exchange_rate_cny_per_usd": 7,
+  "note": "Display estimates only. Current API prices; not invoices or budget accounting. USD conversion is a configured estimate, not a live exchange rate.",
+  "mimo_hosts": ["token-plan-cn.xiaomimimo.com", "api.xiaomimimo.com"],
+  "cny_per_million": {
+    "mimo-v2.5": {"input": 1, "output": 2, "cache_read": 0.02},
+    "mimo-v2.5-pro": {"input": 3, "output": 6, "cache_read": 0.025},
+    "mimo-v2.6-flash": {"input": 1, "output": 2, "cache_read": 0.02},
+    "mimo-v2.6-pro": {"input": 3, "output": 6, "cache_read": 0.025}
+  }
+}

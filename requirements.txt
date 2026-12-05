@@ -1,0 +1,5 @@
+# Python dependencies for the local workbench.
+cryptography==48.0.1
+cffi==2.0.0
+pycparser==3.0
+zstandard==0.25.0

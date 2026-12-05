@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "work_root": "../work",
+  "bind_host": "127.0.0.1",
+  "public_host": "127.0.0.1",
+  "public_scheme": "http",
+  "ports": {
+    "frontend": 17860,
+    "api": 17861,
+    "gateway": 17862,
+    "workbench": 17868
+  },
+  "knowledge": {
+    "remote_base_url": null
+  }
+}

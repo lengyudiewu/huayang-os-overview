@@ -1,0 +1,205 @@
+#model-settings-view {
+  --model-surface: #fff;
+}
+
+#model-settings-view .model-settings-actions {
+  margin-block: 14px 24px;
+}
+
+#model-settings-view #model-settings-save:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+#model-settings-view #model-settings-status {
+  flex: 1 1 260px;
+  margin: 0;
+}
+
+#model-settings-view #model-settings-status:empty {
+  display: none;
+}
+
+.model-task-group {
+  margin-block: 18px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--model-surface);
+}
+
+.model-task-group h3 {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-radius: 7px 7px 0 0;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.model-task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) auto;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.model-task-row h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.model-task-current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.model-task-current strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.model-task-current span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#model-settings-view .model-task-adjust {
+  grid-column: 3;
+  justify-self: end;
+  min-height: 40px;
+  color: var(--accent);
+  padding-inline: 12px;
+}
+
+.model-task-adjust:hover:not(:disabled) {
+  background: var(--paper);
+}
+
+.model-task-draft {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--accent);
+  background: #eef2ff;
+}
+
+.model-task-editor {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.model-task-editor label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.model-task-editor select,
+.model-task-editor input,
+.model-settings-advanced .model-route-form select,
+.model-settings-advanced .model-route-form input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.model-native-knowledge,
+.model-settings-advanced {
+  margin-block: 26px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--model-surface);
+}
+
+.model-native-knowledge h2 {
+  margin-block: 0 6px;
+}
+
+.model-native-knowledge #model-native-rows {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.model-native-knowledge #model-native-rows p {
+  margin: 4px 0 0;
+}
+
+.model-native-purposes {
+  font-size: 13px;
+}
+
+.model-settings-advanced .model-route-form label,
+.model-settings-advanced .model-table-wrap,
+.model-settings-advanced .model-connection {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.model-settings-advanced .model-table-wrap table {
+  table-layout: fixed;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .model-task-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 10px 12px;
+  }
+  .model-task-current {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #model-settings-view .model-task-adjust {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-height: 44px;
+  }
+  .model-task-editor {
+    grid-template-columns: minmax(0, 1fr);
+    grid-row: 3;
+  }
+  .model-settings-advanced .model-connection-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .model-settings-advanced .model-table-wrap td,
+  .model-settings-advanced .model-table-wrap th {
+    padding: 8px;
+  }
+}
+.model-task-toolbar,
+.model-task-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.model-task-toolbar {justify-content: space-between}
+.model-task-toolbar h2 {margin: 0}
+.model-task-filter {flex: 1 1 280px; max-width: 410px}
+.model-task-filter input {flex: 1 1 170px; min-width: 0; min-height: 42px}
+.model-task-filter input::-webkit-search-cancel-button {display: none}
+.model-task-filter button {min-height: 42px}
+#model-task-search-status {margin: 6px 0 0}
+#model-task-search-status:empty {display: none}

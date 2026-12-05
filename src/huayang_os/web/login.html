@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>登录 · 花漾 OS</title>
+  <link rel="stylesheet" href="/workbench/theme.css">
+</head>
+<body class="login-page">
+  <main class="login-card" aria-labelledby="login-heading">
+    <div class="login-brand"><img src="/workbench/huayang-symbol.svg" alt="" width="32" height="32"><span>花漾 OS</span></div>
+    <h1 id="login-heading">登录工作台</h1>
+    <form id="login-form" method="post">
+      <label for="login-account">账号</label>
+      <input id="login-account" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="150" required autofocus>
+      <label for="login-password">密码</label>
+      <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="16384" required>
+      <p id="login-status" role="status" aria-live="polite" hidden></p>
+      <button id="login-submit" class="primary" type="submit">登录</button>
+    </form>
+  </main>
+  <script src="/workbench/login.js"></script>
+</body>
+</html>

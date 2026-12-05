@@ -19,3 +19,9 @@ I’ll run the same questions through Grok and my current setup, including quest
 ## Development activity
 
 Local Codex sessions on my development machine recorded at least **210 million non-cached input and output tokens** from November 5 through December 4, 2026 (UTC+8).
+
+## Source code
+
+The public snapshot contains the workbench UI and server, knowledge and background job handling, model routing, sample deployment configuration, and tests. The [local verification guide](docs/GETTING_STARTED.md) shows how to check the project with synthetic data.
+
+The bundled RRSI files retain their [Apache 2.0 license](src/huayang_os/vendor/rrsi/LICENSE) and [upstream attribution](src/huayang_os/vendor/rrsi/UPSTREAM.json). WeKnora is an external dependency. License terms for Huayang OS source are separate from those third-party terms.

@@ -1,0 +1,30 @@
+# Pin record is tracked; the official source is independently fetched.
+/upstream/weknora/
+
+# Reproducible development environments, caches and test outputs.
+/.build/
+/.codex/
+/docs/assets/
+/docs/prototypes/*.png
+/docs/prototypes/*.jpg
+/source.bundle
+/package-manifest.json
+
+# The RSI worker reads its per-task rollback copies by their exact paths.
+*.huayang-*.original
+
+# Defense in depth: production assets and secrets do not belong here.
+/.data/
+/.runtime/
+/.cache/
+/.secrets/
+/outputs/
+.env
+.env.*
+!.env.example
+!*.env.example
+
+node_modules/
+.venv/
+__pycache__/
+*.pyc

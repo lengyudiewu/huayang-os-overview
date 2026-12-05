@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "product": "Huayang OS",
+  "official_repository": "https://github.com/Tencent/WeKnora.git",
+  "release": "v0.8.2",
+  "release_page": "https://github.com/Tencent/WeKnora/releases/tag/v0.8.2",
+  "commit": "3e8b0bfc80b845b2d4b2ed683994748741450a97",
+  "source_path": "upstream/weknora",
+  "source_path_base": "framework_repository_root",
+  "key_source_hashes": [
+    {
+      "path": "README.md",
+      "sha256": "674B3156A75BBA2426816DDE0E67F805204AE0158B8B62B05B6B62721F748CBF"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "889CFDF724AA5CDF542C5E14C3E3EDBEA9A71F07AA78FAAA4F2D331D8F516A95"
+    },
+    {
+      "path": "docker-compose.yml",
+      "sha256": "09B49FC09CCA988CF58FF23AA7371E30164EDFB524FAF2E2E8FB86408AD4966C"
+    },
+    {
+      "path": "website-docs\\01-getting-started\\02-installation.md",
+      "sha256": "689AB357865C6FC1FEE94E3751DAA0438AF64B9965A8AA59A136485EF2753FBB"
+    }
+  ],
+  "runtime_images": [
+    {
+      "service": "frontend",
+      "reference": "wechatopenai/weknora-ui:v0.8.2@sha256:83cfd9272e1219b5b5729f89d9c3f8d15a16e1b8cc17cacf638153cc0417290f",
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    {
+      "service": "app",
+      "reference": "wechatopenai/weknora-app:v0.8.2@sha256:bc8a534799fcb54045100daf4bc5db86270b38ae45c5f761c410c50b4dcd6cdc",
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    {
+      "service": "docreader",
+      "reference": "wechatopenai/weknora-docreader:v0.8.2@sha256:3c36e7e738ba515315523876d8041f9bb02809145a4e3b331e2550e4bff98b7a",
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    {
+      "service": "postgres",
+      "reference": "paradedb/paradedb:v0.22.6-pg17@sha256:58bf87d2a6f1e72f56590b0f0ae1467e82c3f99ca203dde646672c8ac13148b2",
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    {
+      "service": "redis",
+      "reference": "redis:7.0-alpine@sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2",
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    {
+      "service": "workbench",
+      "reference": "wechatopenai/weknora-docreader:v0.8.2@sha256:3c36e7e738ba515315523876d8041f9bb02809145a4e3b331e2550e4bff98b7a",
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    {
+      "service": "litellm",
+      "reference": "ghcr.io/berriai/litellm:v1.100.3@sha256:9eafab4cd77442127e40144f89ab926685aa3db789e12a545a4579ae32157f88",
+      "architecture": "amd64",
+      "os": "linux"
+    }
+  ]
+}
