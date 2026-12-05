@@ -18,8 +18,13 @@ The bundled RRSI files retain their [Apache 2.0 license](src/huayang_os/vendor/r
 
 ## Grok Builders application
 
-I plan to add Grok as a separate route through LiteLLM and start with read-only Q&A over a small collection of Chinese technical documents. Huayang OS will retrieve relevant passages from public and synthetic sources and ask Grok to answer in Chinese with links to the supporting evidence. When the sources leave the answer uncertain, the response should identify what is missing.
+I plan to use Grok to continue developing Huayang OS in two areas.
 
-I’ll run the same questions through Grok and my current setup, including questions with outdated sources and questions the documents cannot answer. I’ll compare citation accuracy, unsupported claims, response time, and token use, then share reproducible examples and feedback with the Grok team.
+- **Build the project knowledge base.** Use Grok to review how the workbench imports documents, tracks sources and versions, and checks that agents have current evidence before they deliver work. Turn review findings into small fixes and regression tests.
+- **Research recursive self-improvement (RSI).** Use Grok to investigate reproducible engineering problems and propose focused changes. Compare each candidate with the current workflow on the same tasks and acceptance checks, then review the results before adopting it.
+
+### First Grok-assisted review
+
+I used Grok to review the [knowledge-use validation code](src/huayang_os/flow.py#L1108-L1123). Grok proposed a regression test matrix. I ran six checks against the published function with synthetic records, and all six passed. They covered changed versions, changed content, sources that are eligible for reference only, lookup failures, and a valid control. This run verified existing behavior.
 
 My Codex usage summary reports **113.34 billion cumulative tokens**.
