@@ -15,3 +15,11 @@ For example, before preparing a release, a coding agent can look up the current 
 The public snapshot contains the workbench UI and server, knowledge and background job handling, model routing, sample deployment configuration, and tests. The [local verification guide](docs/GETTING_STARTED.md) shows how to check the project with synthetic data.
 
 The bundled RRSI files retain their [Apache 2.0 license](src/huayang_os/vendor/rrsi/LICENSE) and [upstream attribution](src/huayang_os/vendor/rrsi/UPSTREAM.json). WeKnora is an external dependency. License terms for Huayang OS source are separate from those third-party terms.
+
+## Grok Builders application
+
+I plan to add Grok as a separate route through LiteLLM and start with read-only Q&A over a small collection of Chinese technical documents. Huayang OS will retrieve relevant passages from public and synthetic sources and ask Grok to answer in Chinese with links to the supporting evidence. When the sources leave the answer uncertain, the response should identify what is missing.
+
+I’ll run the same questions through Grok and my current setup, including questions with outdated sources and questions the documents cannot answer. I’ll compare citation accuracy, unsupported claims, response time, and token use, then share reproducible examples and feedback with the Grok team.
+
+My Codex usage summary reports **113.34 billion cumulative tokens**.
